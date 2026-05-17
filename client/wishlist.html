@@ -41,5 +41,44 @@
             <p><a href="/dashboard.html">Back to Dashboard</a></p>
         </section>
     </main>
+
+    <script type="module">
+        import { getRestaurants, addToWishlist } from "./api/apiService.js";
+        import { requireAuth } from "./auth/authGuards.js";
+
+        requireAuth();
+
+        document.getElementById("register-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const typedName = document.getElementById("restaurant").value.trim();
+
+            try {
+                // 1. Fetch all restaurants to get the ObjectId
+                const restaurants = await getRestaurants();
+                const matchedRest = restaurants.find(r => r.restName.toLowerCase() === typedName.toLowerCase());
+
+                if (!matchedRest) {
+                    alert("Restaurant not found! Please post the restaurant first.");
+                    return;
+                }
+
+                // 2. Package the data for the wishlist schema
+                const data = {
+                    restName: matchedRest._id,
+                    priority: document.getElementById("priority").value,
+                    notes: document.getElementById("comment").value,
+                    addedDate: document.getElementById("review-date").value || undefined
+                };
+
+                // 3. Send it to the server
+                await addToWishlist(data);
+                alert("Added to wishlist!");
+                window.location.href = "/dashboard.html";
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        });
+    </script>
 </body>
 </html>

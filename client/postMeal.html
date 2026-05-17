@@ -39,5 +39,46 @@
             <p><a href="/dashboard.html">Back to Dashboard</a></p>
         </section>
     </main>
+
+    <script type="module">
+        import { getRestaurants, createMeal } from "./api/apiService.js";
+        import { requireAuth } from "./auth/authGuards.js";
+
+        requireAuth();
+
+        document.getElementById("register-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const typedName = document.getElementById("restaurant").value.trim();
+
+            try {
+                // 1. Fetch all restaurants and find the ID of the one they typed
+                const restaurants = await getRestaurants();
+                const matchedRest = restaurants.find(r => r.restName.toLowerCase() === typedName.toLowerCase());
+
+                // If it doesn't exist, stop them and tell them to create it first!
+                if (!matchedRest) {
+                    alert("Restaurant not found! Please post the restaurant first.");
+                    return;
+                }
+
+                // 2. Package the data, using the true database _id
+                const data = {
+                    restName: matchedRest._id, 
+                    meal: document.getElementById("meal").value,
+                    rating: document.getElementById("meal-rating").value,
+                    comments: document.getElementById("comment").value,
+                    visitDate: document.getElementById("review-date").value || undefined
+                };
+
+                // 3. Send it to the server
+                await createMeal(data);
+                alert("Meal posted successfully!");
+                window.location.href = "/dashboard.html";
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        });
+    </script>
 </body>
 </html>

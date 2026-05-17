@@ -35,5 +35,35 @@
             <p><a href="/dashboard.html">Back to Dashboard</a></p>
         </section>
     </main>
+    
+    <script type="module">
+        import { createRestaurant } from "./api/apiService.js";
+        import { requireAuth } from "./auth/authGuards.js";
+
+        // 1. Make sure the user is logged in to view this page
+        requireAuth();
+
+        // Note: The form has id="register-form" from a copy-paste, which is fine!
+        document.getElementById("register-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            // 2. Package the data exactly how the backend schema expects it
+            const data = {
+                restName: document.getElementById("restaurant").value,
+                cuisine: document.getElementById("cuisine").value,
+                rating: document.getElementById("rest-rating").value,
+                visitDate: document.getElementById("visit-date").value || undefined
+            };
+
+            // 3. Send it using your centralized service
+            try {
+                await createRestaurant(data);
+                alert("Restaurant posted successfully!");
+                window.location.href = "/dashboard.html"; // Send them back to the dashboard
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        });
+    </script>
 </body>
 </html>
