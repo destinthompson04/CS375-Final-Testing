@@ -8,8 +8,8 @@ const wishlistSchema = new mongoose.Schema({
     },
     priority: { 
         type: String, 
-        enum: ["High", "Medium", "Low"], 
-        default: "Medium" 
+        enum: ["Soon", "Later", "Whenever"], 
+        default: "Later" 
     },
     notes: { 
         type: String, 

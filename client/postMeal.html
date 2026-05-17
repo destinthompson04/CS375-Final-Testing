@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Meal Review | RateMeals</title>
+    <link rel="icon" href="/assets/logo.ico"/>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <main class="page">
+        <section class="card stack">
+            <div class="stack">
+                <h1>Create Post</h1>
+            </div>
+            <form id="register-form" class="stack">
+                <label>
+                    Restaurant Name:
+                    <input id="restaurant" name="restaurant" required>
+                </label>
+                <label>
+                    Meal Name:
+                    <input id="meal" name="meal" required>
+                </label>
+                 <label>
+                    Rating:
+                    <input id="meal-rating" name="meal-rating" type="number" min="1" max="10">
+                </label>
+                <label>
+                    Comment:
+                    <textarea id="comment" name="comment" autocomplete="comment"></textarea>
+                </label>
+                <label>
+                    Date:
+                    <input id="review-date" name="review-date" type="date">
+                </label>
+                <button type="submit">Post</button>
+            </form>
+            <p><a href="/dashboard.html">Back to Dashboard</a></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | RateMeals</title>
+    <link rel="icon" href="/assets/logo.ico"/>
     <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
@@ -11,13 +12,34 @@
         <section class="card stack">
             <div class="stack">
                 <h1>Dashboard</h1>
-                <p class="muted">This page verifies the stored JWT against <code>/api/auth/me</code>.</p>
+                <a href="/meals.html">
+                    <button id="meal-order" class="secondary" type="button">Order</button>
+                </a>
+                <!-- <p class="muted">This page verifies the stored JWT against <code>/api/auth/me</code>.</p> -->
+                <div id="message" aria-live="polite">What would you like to review?</div>
+                <div class="row">
+                    <a href="/postRestaurant.html">
+                        <button id="restaurant-post" class="secondary" type="button">Restaurant</button>
+                    </a>
+                    <a href="/postMeal.html">
+                        <button id="meal-post" class="secondary" type="button">Meal</button>
+                    </a>
+                </div>
+                <div class="row">
+                    <a href="/reviews.html">
+                        <button id="reviews" class="secondary" type="button">All Reviews</button>
+                    </a>
+                    <a href="/wishlist.html">
+                        <button id="wishlist" class="secondary" type="button">Wishlist</button>
+                    </a>
+                </div>
             </div>
             <div id="message" aria-live="polite"></div>
             <div id="user-card" class="stack"></div>
             <div class="row">
-                <button id="logout-button" class="secondary" type="button">Logout</button>
-                <a href="/login.html">Back to login</a>
+                <a href="/login.html">
+                    <button id="logout-button" class="secondary" type="button">Logout</button>
+                </a>
             </div>
         </section>
     </main>
