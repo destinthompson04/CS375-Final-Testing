@@ -62,3 +62,34 @@ Authentication details are documented in [AUTHENTICATION.md](C:/Users/James/Down
 
 - The original repository included committed `node_modules` and a hardcoded database connection string. This cleanup removes generated files from source control and moves configuration to environment variables.
 - The included Postman collection can still be used for manual API testing.
+
+- # CS375 Final: RateMeals Full-Stack Application
+
+RateMeals is a full-stack web application that acts as a personal tracking system for food. It keeps track of restaurants and specific menu items, allowing users to order meals, provide ratings, leave comments, and save spots they want to try next to a wishlist. 
+
+The backend is a RESTful API built with Node.js, Express, and MongoDB. It exposes CRUD endpoints with support for filtering, search, sorting, and populated Mongoose relationships. The frontend is an interactive client-side application that communicates with the API using asynchronous Fetch requests and secure JWT authentication.
+
+## Team Members & Responsibilities
+* **Ashley:** Searching and filtering functionality.
+* **Alex:** User Interface (UI) design and implementation.
+* **Destin:** Fetch API server communication (Centralized API service module).
+* **James:** JWT-based Authentication flow and token management.
+* **Shared Roles:** Debugging, testing, and full-stack integration.
+
+## Tech Stack
+**Frontend (Client)**
+- HTML5 & CSS3
+- Vanilla JavaScript (ES6 Modules)
+- Fetch API & `localStorage` (JWT State Management)
+
+**Backend (Server)**
+- Node.js & Express
+- MongoDB Atlas & Mongoose
+- JSON Web Tokens (JWT) & bcryptjs
+- Postman
+
+## Setup & Installation
+
+1. Install dependencies:
+   ```bash
+   npm install
